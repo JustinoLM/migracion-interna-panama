@@ -46,6 +46,19 @@ Este proyecto evalúa criterio analítico, así que el reparto es explícito:
 | **Dashboard en Tableau Public** | **Justin** |
 | README final | Justin, con apoyo de Claude Code en lo técnico |
 
+## 3.1 Comprensión y documentación
+
+El código debe poder explicarlo Justin en una entrevista, sin ayuda. Por eso:
+
+- Documentación en español; los identificadores siguen en inglés.
+- Cada módulo tiene un docstring: qué hace, qué recibe, qué produce y en qué parte del flujo raw → processed → tableau está.
+- Cada función tiene un docstring: qué entra, qué sale y por qué existe.
+- Los comentarios en línea explican el POR QUÉ, no el qué. Toda rareza de una fuente (filas que se saltan, celdas combinadas, valores omitidos, notas al pie, totales) se comenta con el número de cuadro del INEC al que corresponde.
+- Las consultas SQL llevan un comentario al inicio con la pregunta que responden y cómo leer el resultado.
+- `docs/PIPELINE.md` sigue una fila concreta desde la fuente original hasta su CSV final y lista cada decisión de limpieza con su razón. Se actualiza en cada fase que cambie el flujo.
+
+Cierre de cada fase: al terminar, Claude Code hace 5 preguntas sobre lo construido en esa fase, del tipo que harían en una entrevista, sin dar las respuestas. Justin las responde sin mirar el código y Claude Code lo corrige. La fase no se commitea hasta que las 5 respuestas sean correctas.
+
 ## 4. Fuentes de datos
 
 Todas del Instituto Nacional de Estadística y Censo (INEC), Contraloría General de la República. Se prefiere la versión en Excel de cada cuadro. Si solo existe en PDF, se extrae del PDF.
@@ -133,6 +146,7 @@ Una consulta por pregunta, que lee directamente de `data/processed/`:
 - [ ] Los hallazgos de las cuatro preguntas están escritos por Justin en el notebook y en el README.
 - [ ] El dashboard está publicado en Tableau Public y enlazado desde el README con una captura.
 - [ ] El README incluye una sección de limitaciones: análisis descriptivo, n pequeño, cifras preliminares y diferencias entre el PIB per cápita y el ingreso real de los hogares.
+- [ ] El código cumple la sección 3.1 y `docs/PIPELINE.md` está al día.
 - [ ] El repositorio original tiene una nota en su README que enlaza a este proyecto, y está archivado.
 
 ## 12. Fases
@@ -144,4 +158,4 @@ Una consulta por pregunta, que lee directamente de `data/processed/`:
 5. **Datos para Tableau.**
 6. **Hallazgos, dashboard y README** (Justin).
 
-Cada fase termina con una revisión de Justin antes de pasar a la siguiente.
+Cada fase termina con las 5 preguntas de la sección 3.1 y una revisión de Justin antes del commit y de pasar a la siguiente.
