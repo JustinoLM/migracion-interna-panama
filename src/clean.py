@@ -14,6 +14,9 @@ Produce, en data/processed/:
   published_totals.csv    totales y subtotales publicados, que se sacan de las
                           tablas tidy pero se necesitan para validar (spec §6-7)
 
+Al terminar de escribir los CSVs, `main` ejecuta src/validate.py: si algo no
+cuadra con lo publicado, el proceso se detiene con un mensaje (spec §7).
+
 Qué hace en esencia: (1) reemplaza nombres por `geo_id`; (2) separa el detalle de
 los totales; (3) pasa los códigos del INEC a valores en inglés y snake_case.
 
@@ -25,7 +28,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src import extract
+from src import extract, validate
 
 PROCESSED = Path(__file__).resolve().parents[1] / "data" / "processed"
 
@@ -295,8 +298,11 @@ def _published_frame(df):
     no aplican a una tabla quedan vacías.
     """
     cols = ["table", "unit_id", "origin_id", "origin_type", "origin_area", "sex",
-            "dimension", "category", "period", "value"]
-    df = df.rename(columns={"destination_id": "unit_id"})
+            "dimension", "category", "period", "value", "source_line"]
+    # `line` es el número de línea que el INEC imprime en la columna A de los
+    # Cuadros 2 y 4. Se conserva para que validate.py pueda decir en qué fila
+    # del cuadro original está la diferencia. Población y PIB no lo tienen.
+    df = df.rename(columns={"destination_id": "unit_id", "line": "source_line"})
     for col in cols:
         if col not in df:
             df[col] = ""
@@ -405,6 +411,9 @@ def main():
     for name, df in outputs.items():
         df.to_csv(PROCESSED / name, index=False)
         print(f"{name}: {len(df)} filas")
+
+    validate.validate_all(PROCESSED)
+    print("Validaciones: todas pasaron")
 
 
 if __name__ == "__main__":

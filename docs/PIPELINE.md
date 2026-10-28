@@ -1,14 +1,14 @@
 # Flujo de datos: de la fuente original a los CSV procesados
 
-Estado: **Fase 2** (extracción y limpieza). Se actualiza en cada fase que cambie el flujo (spec §3.1).
+Estado: **Fase 3** (extracción, limpieza y validaciones). Se actualiza en cada fase que cambie el flujo (spec §3.1).
 
 ```
-data/raw/*.xlsx|xls  --src/extract.py-->  DataFrames crudos  --src/clean.py-->  data/processed/*.csv
- (INEC, sin tocar)     lee, no limpia      etiquetas del INEC    nombres -> geo_id,    (tidy + geo_units
-                                           totales incluidos     totales aparte         + published_totals)
+data/raw/*.xlsx|xls  --src/extract.py-->  DataFrames crudos  --src/clean.py-->  data/processed/*.csv  --src/validate.py-->  pasa / se detiene
+ (INEC, sin tocar)     lee, no limpia      etiquetas del INEC    nombres -> geo_id,    (tidy + geo_units      compara el detalle con
+                                           totales incluidos     totales aparte         + published_totals)    los totales publicados
 ```
 
-Regenerar todo: `uv run python -m src.clean`. Los CSV de `data/processed/` nunca se editan a mano.
+Regenerar todo: `uv run python -m src.clean` (termina ejecutando las validaciones). Solo validar: `uv run python -m src.validate`. Tests: `uv run pytest`. Los CSV de `data/processed/` nunca se editan a mano.
 
 ## 1. Seguir una fila: Cuadro 2 (matriz origen → destino)
 
@@ -109,7 +109,49 @@ chiriqui,province,rural,bocas_del_toro,male,employed,employed,866
 | 19 | Una etiqueta geográfica desconocida detiene el proceso | `clean.geo_id_of` | Una comarca nueva (p. ej. Naso Tjër Di) no debe desaparecer en silencio. |
 | 20 | El ID de cada unidad es un texto legible (`bocas_del_toro`), no un código numérico | `clean.UNITS` | Los cuadros usados no traen códigos del INEC; texto legible hace los CSV y las consultas fáciles de revisar. |
 
-## 5. Qué falta (fases siguientes)
+## 5. Validaciones (Fase 3)
 
-- Fase 3: `src/validate.py` y `tests/` leerán `published_totals.csv` y compararán contra las tablas tidy.
+`src/validate.py` lee los CSV de `data/processed/` y compara el detalle con los totales de
+`published_totals.csv`. Si algo no cuadra se lanza `ValidationError` con el cuadro, la fila (y la
+línea del cuadro original del INEC) y la diferencia. `clean.main` la ejecuta al final, así que el
+proceso se detiene si algo falla.
+
+| Validación del spec §7 | Función | Qué compara |
+|---|---|---|
+| 1. Suma por destino = total publicado | `check_flow_totals` | `SUM(migrants)` por `destination_id` contra la fila de total de cada destino del Cuadro 2 y del Cuadro 4. |
+| 2. Suma general = total nacional | `check_flow_totals` | `SUM(migrants)` contra 769,437 (Cuadro 2) y 714,803 (Cuadro 4). |
+| 3. Sin negativos ni nulos | `check_numeric` | Todas las columnas numéricas de los seis CSV. |
+| 4. Todo `geo_id` existe | `check_geo_ids` | Destinos, orígenes, población, PIB y totales contra `geo_units.csv`. Además: `origin_id` vacío solo para `undeclared`/`abroad`, y `origin_type` coherente con el tipo de la unidad. |
+| 5. Origen ≠ destino | `check_no_self_flows` | Ninguna fila de flujo con el mismo `origin_id` y `destination_id`. |
+
+Comprobaciones adicionales (salen de la misma lógica):
+
+- **Todos los totales publicados, no solo los dos del spec.** `check_flow_totals` agrupa las filas de
+  `published_totals.csv` según qué restringen (destino, origen, área, sexo, edad o actividad) y compara
+  cada una con la suma de tidy con las mismas claves: unas 12,000 comparaciones por corrida.
+- **Cruce Cuadro 2 ↔ Cuadro 4** (`check_cross_tables`): el Cuadro 4 es el Cuadro 2 sin menores de 10
+  años y sin edad no declarada; coincide exactamente por destino y origen. Es una prueba independiente,
+  porque son dos publicaciones distintas del mismo censo.
+- **Población** (`check_population`): hombres + mujeres = total de cada unidad y total nacional.
+- **PIB corriente** (`check_gdp`): la suma de las 10 provincias = total nacional, con tolerancia 0.001.
+
+| # | Decisión | Dónde | Razón |
+|---|---|---|---|
+| 21 | Tolerancia cero en migrantes y población | `validate` | Son conteos enteros y el INEC publicó totales exactos; cualquier diferencia es un error de extracción. |
+| 22 | Tolerancia 0.001 millones en el PIB corriente | `validate.GDP_TOLERANCE` | Los CSV redondean a 4 decimales; sumar 10 provincias puede desviarse hasta 0.0005. La diferencia real observada es 0.00017. |
+| 23 | El PIB encadenado no se valida contra el total nacional | `validate.check_gdp` | Nota del PIB encadenado: la suma de provincias difiere del total (discrepancia estadística), así que comparar daría falsos fallos. |
+| 24 | Una celda publicada que no está en tidy se compara contra 0 | `check_flow_totals` | La diagonal origen = destino (publicada como cero) se eliminó de tidy a propósito (decisión 9). |
+| 25 | Los totales por categoría de actividad usan una tabla expandida | `validate._expand_activity` | Cuadro 4: "Económicamente activa" suma varias categorías hoja. Esa tabla repite filas, así que no puede usarse para totales sin categoría (contaría doble; fue un error real durante el desarrollo). |
+| 26 | `published_totals.csv` guarda la línea del INEC (`source_line`) | `clean._published_frame` | Para que un fallo diga en qué línea del Cuadro 2 o 4 está la diferencia. Población y PIB no tienen esa línea. |
+
+## 6. Tests
+
+`tests/test_validate.py` prueba dos cosas: que los datos reales pasen, y que una tabla alterada a
+propósito falle con un mensaje útil (un negativo, un nulo, un `geo_id` inventado, un flujo con origen
+igual al destino, un migrante de más, un subtotal roto). Una validación que nunca ha fallado no
+demuestra que funcione. `tests/test_clean.py` prueba cada regla de limpieza con tablas mínimas y
+comprueba contra los Excel reales los totales conocidos (769,437 y 714,803).
+
+## 7. Qué falta (fases siguientes)
+
 - Fase 4 en adelante: SQL, notebook y archivos para Tableau; este documento se amplía cuando existan.
