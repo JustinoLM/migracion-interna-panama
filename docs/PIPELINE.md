@@ -1,14 +1,16 @@
 # Flujo de datos: de la fuente original a los CSV procesados
 
-Estado: **Fase 3** (extracción, limpieza y validaciones). Se actualiza en cada fase que cambie el flujo (spec §3.1).
+Estado: **Fase 4** (extracción, limpieza, validaciones, SQL y notebook). Se actualiza en cada fase que cambie el flujo (spec §3.1).
 
 ```
 data/raw/*.xlsx|xls  --src/extract.py-->  DataFrames crudos  --src/clean.py-->  data/processed/*.csv  --src/validate.py-->  pasa / se detiene
  (INEC, sin tocar)     lee, no limpia      etiquetas del INEC    nombres -> geo_id,    (tidy + geo_units      compara el detalle con
                                            totales incluidos     totales aparte         + published_totals)    los totales publicados
+                                                                                              |
+                                                                  sql/*.sql (DuckDB) <--------+--> src/queries.py --> notebooks/analysis.ipynb
 ```
 
-Regenerar todo: `uv run python -m src.clean` (termina ejecutando las validaciones). Solo validar: `uv run python -m src.validate`. Tests: `uv run pytest`. Los CSV de `data/processed/` nunca se editan a mano.
+Regenerar todo: `uv run python -m src.clean` (termina ejecutando las validaciones). Solo validar: `uv run python -m src.validate`. Tests: `uv run pytest`. Las consultas se pueden ejecutar con `run_sql("01_net_migration")` (`src/queries.py`). Los CSV de `data/processed/` nunca se editan a mano.
 
 ## 1. Seguir una fila: Cuadro 2 (matriz origen → destino)
 
@@ -152,6 +154,40 @@ igual al destino, un migrante de más, un subtotal roto). Una validación que nu
 demuestra que funcione. `tests/test_clean.py` prueba cada regla de limpieza con tablas mínimas y
 comprueba contra los Excel reales los totales conocidos (769,437 y 714,803).
 
-## 7. Qué falta (fases siguientes)
+## 7. SQL y notebook (Fase 4)
 
-- Fase 4 en adelante: SQL, notebook y archivos para Tableau; este documento se amplía cuando existan.
+Cada consulta de `sql/` lee directamente los CSV de `data/processed/` con DuckDB (`read_csv`), con rutas
+relativas a la raíz del repositorio. `src/queries.py::run_sql` las ejecuta desde cualquier directorio
+(el notebook corre desde `notebooks/`). Cada archivo empieza con la pregunta que responde y cómo leer el resultado.
+
+| Archivo | Pregunta | Qué devuelve |
+|---|---|---|
+| `01_net_migration.sql` | 1 | Por unidad (13): llegadas, salidas, saldo neto, población 2023, tasa por 1,000 habitantes y llegadas desde el extranjero (informativa). |
+| `02_top_flows.sql` | 2 | Los 10 pares origen → destino más grandes, con su % del total interprovincial. |
+| `03_migrant_profile.sql` | 3 | Formato largo (dimension, category, sex, migrants, pct, base): sexo, edad, edad por sexo, área de origen, grupo y detalle de actividad. |
+| `04_gdp_vs_migration.sql` | 4 | Por provincia (10): PIB per cápita encadenado promedio 2018-23, `includes_comarca`, saldo neto y tasa. |
+
+`notebooks/analysis.ipynb` ejecuta las cuatro consultas y dibuja un gráfico por pregunta con seaborn.
+Las celdas "Hallazgo (Justin)" están vacías a propósito (spec §3 y §9). Se guardó ejecutado, con salidas.
+
+| # | Decisión | Dónde | Razón |
+|---|---|---|---|
+| 27 | El saldo neto solo cuenta orígenes `province` y `comarca`; `abroad` va en una columna aparte e informativa | `01`, `02`, `03`, `04` | La migración internacional está fuera del alcance (spec §2). "No declarada" (919 personas) no se puede asignar a ningún flujo entre unidades. Resultado verificable: el saldo de las 13 unidades suma exactamente 0. |
+| 28 | La tasa es saldo ÷ población 2023 × 1,000 y es de todo el período 2018-23, no anual | `01`, `04` | Spec §8. El denominador es la población al final del período (decisión de Justin). |
+| 29 | La pregunta 4 usa el PIB per cápita **encadenado** | `04` | Precios constantes de 2018: promediar 2018-23 en precios corrientes mezclaría inflación (decisión de Justin). El promedio incluye 2023, que es preliminar. |
+| 30 | La pregunta 4 usa solo las 10 provincias | `04` | El PIB no separa las comarcas (decisión de Justin). |
+| 31 | No se recalcula el PIB per cápita con la población del Censo 2023 | (sin código) | Se evaluó: solo sería posible para 2023 y para 7 provincias, porque tres provincias incluyen a Ngäbe Buglé (212,084 personas) y la fuente no dice cuántas son de cada una. Se prefirió usar el per cápita del INEC y avisar que usa proyecciones basadas en el Censo 2010 (decisión de Justin). |
+| 32 | La correlación se reporta con las 10 provincias (Pearson y Spearman) y quitando una provincia a la vez | notebook, P4 | Con n = 10 un punto puede decidir el resultado. Quitar una a la vez no obliga a elegir a mano qué provincia sale (decisión de Justin). Es descriptivo. |
+| 33 | En el perfil, edad y sexo salen del Cuadro 2 (todas las edades) y área y actividad del Cuadro 4 (10+) | `03` | Son bases distintas y sus porcentajes no son comparables directamente; la columna `base` lo dice. |
+| 34 | `origin_area = 'all'` en el perfil son migrantes de comarcas ("sin desglose"), no una suma de urbana y rural | `03`, notebook | Cuadro 4: las comarcas no se dividen por área (decisión 5). |
+| 35 | Las categorías "no declarada" se muestran | `03` | Esconderlas haría que los porcentajes parecieran sumar otra base. |
+| 36 | Cada archivo SQL es independiente: `04` repite el cálculo del saldo de `01` | `04` | DuckDB no tiene "include"; un test (`test_gdp_vs_migration_uses_the_same_balance_as_query_01`) comprueba que dan lo mismo. |
+
+Tests: `tests/test_sql.py` compara cada consulta con un cálculo equivalente en pandas más invariantes (saldo = 0,
+porcentajes = 100, 10 provincias). `tests/test_notebook.py` comprueba que no haya errores en las salidas guardadas,
+que haya un gráfico por pregunta y que las celdas de hallazgo estén vacías.
+
+## 8. Qué falta (fases siguientes)
+
+- Fase 5: archivos para Tableau en `data/tableau/` (uniones ya hechas y verificación de geografía).
+- Fase 6: hallazgos, dashboard y README (Justin).
