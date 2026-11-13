@@ -1,0 +1,14 @@
+geo_id,unit_name,unit_name_short,unit_type,country,admin1_pcode,boundary_name,inflow,outflow,net_migration,population_2023,net_rate_per_1000,from_abroad,avg_gdp_per_capita_chained,includes_comarca
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,PA01,Bocas del Toro,21339,24693,-3354,159228,-21.06,2547,5444.78,True
+cocle,Coclé,Coclé,province,Panama,PA03,Coclé,39578,45539,-5961,268264,-22.22,2674,7853.31,False
+colon,Colón,Colón,province,Panama,PA04,Colón,27743,32272,-4529,281956,-16.06,5853,31001.47,True
+chiriqui,Chiriquí,Chiriquí,province,Panama,PA02,Chiriquí,54651,58737,-4086,471071,-8.67,8094,6044.11,True
+darien,Darién,Darién,province,Panama,PA05,Darién,12501,21506,-9005,54235,-166.04,1330,3730.71,True
+herrera,Herrera,Herrera,province,Panama,PA07,Herrera,21421,27783,-6362,122071,-52.12,1352,6965.52,False
+los_santos,Los Santos,Los Santos,province,Panama,PA09,Los Santos,19385,23612,-4227,98466,-42.93,1474,8760.86,False
+panama,Panamá,Panamá,province,Panama,PA12,Panamá,190658,234011,-43353,1439575,-30.12,74310,23984.1,False
+panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,PA11,Panamá Oeste,220206,63657,156549,653665,239.49,13238,11391.97,False
+veraguas,Veraguas,Veraguas,province,Panama,PA13,Veraguas,32440,62878,-30438,259791,-117.16,1527,7384.19,True
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,PA08,Kuna Yala,3928,12333,-8405,32016,-262.52,271,,
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,PA06,Emberá,1624,2588,-964,12358,-78.01,337,,
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,PA10,Ngöbe Buglé,9892,45757,-35865,212084,-169.11,145,,

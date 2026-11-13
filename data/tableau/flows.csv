@@ -1,0 +1,157 @@
+origin_id,origin_name,origin_name_short,origin_type,destination_id,destination_name,destination_name_short,destination_type,country,migrants
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,chiriqui,Chiriquí,Chiriquí,province,Panama,8864
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,cocle,Coclé,Coclé,province,Panama,509
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,colon,Colón,Colón,province,Panama,966
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,darien,Darién,Darién,province,Panama,198
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,7
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,50
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,herrera,Herrera,Herrera,province,Panama,381
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,los_santos,Los Santos,Los Santos,province,Panama,225
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,2479
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,panama,Panamá,Panamá,province,Panama,7402
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,2716
+bocas_del_toro,Bocas del Toro,Bocas del Toro,province,veraguas,Veraguas,Veraguas,province,Panama,896
+chiriqui,Chiriquí,Chiriquí,province,bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,5467
+chiriqui,Chiriquí,Chiriquí,province,cocle,Coclé,Coclé,province,Panama,2177
+chiriqui,Chiriquí,Chiriquí,province,colon,Colón,Colón,province,Panama,2517
+chiriqui,Chiriquí,Chiriquí,province,darien,Darién,Darién,province,Panama,970
+chiriqui,Chiriquí,Chiriquí,province,embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,12
+chiriqui,Chiriquí,Chiriquí,province,guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,6
+chiriqui,Chiriquí,Chiriquí,province,herrera,Herrera,Herrera,province,Panama,1039
+chiriqui,Chiriquí,Chiriquí,province,los_santos,Los Santos,Los Santos,province,Panama,949
+chiriqui,Chiriquí,Chiriquí,province,ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,3463
+chiriqui,Chiriquí,Chiriquí,province,panama,Panamá,Panamá,province,Panama,27000
+chiriqui,Chiriquí,Chiriquí,province,panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,12245
+chiriqui,Chiriquí,Chiriquí,province,veraguas,Veraguas,Veraguas,province,Panama,2892
+cocle,Coclé,Coclé,province,bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,233
+cocle,Coclé,Coclé,province,chiriqui,Chiriquí,Chiriquí,province,Panama,1355
+cocle,Coclé,Coclé,province,colon,Colón,Colón,province,Panama,3910
+cocle,Coclé,Coclé,province,darien,Darién,Darién,province,Panama,237
+cocle,Coclé,Coclé,province,embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,2
+cocle,Coclé,Coclé,province,guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,10
+cocle,Coclé,Coclé,province,herrera,Herrera,Herrera,province,Panama,1469
+cocle,Coclé,Coclé,province,los_santos,Los Santos,Los Santos,province,Panama,983
+cocle,Coclé,Coclé,province,ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,181
+cocle,Coclé,Coclé,province,panama,Panamá,Panamá,province,Panama,22285
+cocle,Coclé,Coclé,province,panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,12425
+cocle,Coclé,Coclé,province,veraguas,Veraguas,Veraguas,province,Panama,2449
+colon,Colón,Colón,province,bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,345
+colon,Colón,Colón,province,chiriqui,Chiriquí,Chiriquí,province,Panama,1135
+colon,Colón,Colón,province,cocle,Coclé,Coclé,province,Panama,2879
+colon,Colón,Colón,province,darien,Darién,Darién,province,Panama,365
+colon,Colón,Colón,province,embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,11
+colon,Colón,Colón,province,guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,312
+colon,Colón,Colón,province,herrera,Herrera,Herrera,province,Panama,425
+colon,Colón,Colón,province,los_santos,Los Santos,Los Santos,province,Panama,436
+colon,Colón,Colón,province,ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,156
+colon,Colón,Colón,province,panama,Panamá,Panamá,province,Panama,18290
+colon,Colón,Colón,province,panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,6997
+colon,Colón,Colón,province,veraguas,Veraguas,Veraguas,province,Panama,921
+darien,Darién,Darién,province,bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,81
+darien,Darién,Darién,province,chiriqui,Chiriquí,Chiriquí,province,Panama,417
+darien,Darién,Darién,province,cocle,Coclé,Coclé,province,Panama,275
+darien,Darién,Darién,province,colon,Colón,Colón,province,Panama,539
+darien,Darién,Darién,province,embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,998
+darien,Darién,Darién,province,guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,21
+darien,Darién,Darién,province,herrera,Herrera,Herrera,province,Panama,387
+darien,Darién,Darién,province,los_santos,Los Santos,Los Santos,province,Panama,304
+darien,Darién,Darién,province,ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,38
+darien,Darién,Darién,province,panama,Panamá,Panamá,province,Panama,14611
+darien,Darién,Darién,province,panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,3450
+darien,Darién,Darién,province,veraguas,Veraguas,Veraguas,province,Panama,385
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,6
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,chiriqui,Chiriquí,Chiriquí,province,Panama,10
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,cocle,Coclé,Coclé,province,Panama,4
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,colon,Colón,Colón,province,Panama,18
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,darien,Darién,Darién,province,Panama,1147
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,0
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,herrera,Herrera,Herrera,province,Panama,3
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,los_santos,Los Santos,Los Santos,province,Panama,10
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,1
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,panama,Panamá,Panamá,province,Panama,1101
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,271
+embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,veraguas,Veraguas,Veraguas,province,Panama,17
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,107
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,chiriqui,Chiriquí,Chiriquí,province,Panama,69
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,cocle,Coclé,Coclé,province,Panama,77
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,colon,Colón,Colón,province,Panama,993
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,darien,Darién,Darién,province,Panama,48
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,6
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,herrera,Herrera,Herrera,province,Panama,102
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,los_santos,Los Santos,Los Santos,province,Panama,26
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,10
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,panama,Panamá,Panamá,province,Panama,5547
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,5313
+guna_yala,Comarca Guna Yala,Guna Yala,comarca,veraguas,Veraguas,Veraguas,province,Panama,35
+herrera,Herrera,Herrera,province,bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,175
+herrera,Herrera,Herrera,province,chiriqui,Chiriquí,Chiriquí,province,Panama,807
+herrera,Herrera,Herrera,province,cocle,Coclé,Coclé,province,Panama,2243
+herrera,Herrera,Herrera,province,colon,Colón,Colón,province,Panama,606
+herrera,Herrera,Herrera,province,darien,Darién,Darién,province,Panama,1109
+herrera,Herrera,Herrera,province,embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,11
+herrera,Herrera,Herrera,province,guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,25
+herrera,Herrera,Herrera,province,los_santos,Los Santos,Los Santos,province,Panama,5463
+herrera,Herrera,Herrera,province,ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,97
+herrera,Herrera,Herrera,province,panama,Panamá,Panamá,province,Panama,8713
+herrera,Herrera,Herrera,province,panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,5463
+herrera,Herrera,Herrera,province,veraguas,Veraguas,Veraguas,province,Panama,3071
+los_santos,Los Santos,Los Santos,province,bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,67
+los_santos,Los Santos,Los Santos,province,chiriqui,Chiriquí,Chiriquí,province,Panama,556
+los_santos,Los Santos,Los Santos,province,cocle,Coclé,Coclé,province,Panama,1144
+los_santos,Los Santos,Los Santos,province,colon,Colón,Colón,province,Panama,1065
+los_santos,Los Santos,Los Santos,province,darien,Darién,Darién,province,Panama,734
+los_santos,Los Santos,Los Santos,province,embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,1
+los_santos,Los Santos,Los Santos,province,guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,5
+los_santos,Los Santos,Los Santos,province,herrera,Herrera,Herrera,province,Panama,4913
+los_santos,Los Santos,Los Santos,province,ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,60
+los_santos,Los Santos,Los Santos,province,panama,Panamá,Panamá,province,Panama,9438
+los_santos,Los Santos,Los Santos,province,panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,4681
+los_santos,Los Santos,Los Santos,province,veraguas,Veraguas,Veraguas,province,Panama,948
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,11503
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,chiriqui,Chiriquí,Chiriquí,province,Panama,18278
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,cocle,Coclé,Coclé,province,Panama,698
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,colon,Colón,Colón,province,Panama,869
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,darien,Darién,Darién,province,Panama,162
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,7
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,6
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,herrera,Herrera,Herrera,province,Panama,855
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,los_santos,Los Santos,Los Santos,province,Panama,862
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,panama,Panamá,Panamá,province,Panama,5529
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,2478
+ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,veraguas,Veraguas,Veraguas,province,Panama,4510
+panama,Panamá,Panamá,province,bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,2298
+panama,Panamá,Panamá,province,chiriqui,Chiriquí,Chiriquí,province,Panama,16324
+panama,Panamá,Panamá,province,cocle,Coclé,Coclé,province,Panama,18086
+panama,Panamá,Panamá,province,colon,Colón,Colón,province,Panama,9425
+panama,Panamá,Panamá,province,darien,Darién,Darién,province,Panama,5154
+panama,Panamá,Panamá,province,embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,477
+panama,Panamá,Panamá,province,guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,1947
+panama,Panamá,Panamá,province,herrera,Herrera,Herrera,province,Panama,6784
+panama,Panamá,Panamá,province,los_santos,Los Santos,Los Santos,province,Panama,6823
+panama,Panamá,Panamá,province,ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,1497
+panama,Panamá,Panamá,province,panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,152101
+panama,Panamá,Panamá,province,veraguas,Veraguas,Veraguas,province,Panama,13095
+panama_oeste,Panamá Oeste,Panamá Oeste,province,bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,517
+panama_oeste,Panamá Oeste,Panamá Oeste,province,chiriqui,Chiriquí,Chiriquí,province,Panama,3948
+panama_oeste,Panamá Oeste,Panamá Oeste,province,cocle,Coclé,Coclé,province,Panama,6280
+panama_oeste,Panamá Oeste,Panamá Oeste,province,colon,Colón,Colón,province,Panama,3797
+panama_oeste,Panamá Oeste,Panamá Oeste,province,darien,Darién,Darién,province,Panama,1136
+panama_oeste,Panamá Oeste,Panamá Oeste,province,embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,69
+panama_oeste,Panamá Oeste,Panamá Oeste,province,guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,1537
+panama_oeste,Panamá Oeste,Panamá Oeste,province,herrera,Herrera,Herrera,province,Panama,2243
+panama_oeste,Panamá Oeste,Panamá Oeste,province,los_santos,Los Santos,Los Santos,province,Panama,1952
+panama_oeste,Panamá Oeste,Panamá Oeste,province,ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,438
+panama_oeste,Panamá Oeste,Panamá Oeste,province,panama,Panamá,Panamá,province,Panama,38519
+panama_oeste,Panamá Oeste,Panamá Oeste,province,veraguas,Veraguas,Veraguas,province,Panama,3221
+veraguas,Veraguas,Veraguas,province,bocas_del_toro,Bocas del Toro,Bocas del Toro,province,Panama,540
+veraguas,Veraguas,Veraguas,province,chiriqui,Chiriquí,Chiriquí,province,Panama,2888
+veraguas,Veraguas,Veraguas,province,cocle,Coclé,Coclé,province,Panama,5206
+veraguas,Veraguas,Veraguas,province,colon,Colón,Colón,province,Panama,3038
+veraguas,Veraguas,Veraguas,province,darien,Darién,Darién,province,Panama,1241
+veraguas,Veraguas,Veraguas,province,embera_wounaan,Comarca Emberá-Wounaan,Emberá-Wounaan,comarca,Panama,23
+veraguas,Veraguas,Veraguas,province,guna_yala,Comarca Guna Yala,Guna Yala,comarca,Panama,9
+veraguas,Veraguas,Veraguas,province,herrera,Herrera,Herrera,province,Panama,2820
+veraguas,Veraguas,Veraguas,province,los_santos,Los Santos,Los Santos,province,Panama,1352
+veraguas,Veraguas,Veraguas,province,ngabe_bugle,Comarca Ngäbe-Buglé,Ngäbe-Buglé,comarca,Panama,1472
+veraguas,Veraguas,Veraguas,province,panama,Panamá,Panamá,province,Panama,32223
+veraguas,Veraguas,Veraguas,province,panama_oeste,Panamá Oeste,Panamá Oeste,province,Panama,12066

@@ -21,6 +21,7 @@ from src import clean, extract
     ("Kuna Yala", "guna_yala"),
     ("Comarca Emberá", "embera_wounaan"),
     ("Comarca Ngäbe Buglé", "ngabe_bugle"),
+    ("Ngöbe Buglé", "ngabe_bugle"),             # cómo la escribe el archivo de límites de OCHA
     ("CHIRIQUÍ", "chiriqui"),
 ])
 def test_geo_id_of_accepts_variants(label, expected):

@@ -59,7 +59,9 @@ UNIT_TYPE = {geo_id: kind for geo_id, _, kind in UNITS}
 EXTRA_ALIASES = {
     "guna_yala": ["Kuna Yala", "Comarca Kuna Yala"],
     "embera_wounaan": ["Emberá", "Comarca Emberá"],
-    "ngabe_bugle": ["Ngäbe Buglé", "Comarca Ngäbe Buglé"],
+    # "Ngöbe Buglé" (con ö) es como la escribe el archivo de límites de OCHA
+    # (data/raw/pan_admin_boundaries.shp.zip, capa admin1), no los cuadros del INEC.
+    "ngabe_bugle": ["Ngäbe Buglé", "Comarca Ngäbe Buglé", "Ngöbe Buglé"],
 }
 
 # Libro de PIB, hojas 'Cuadro 1' y 'Cuadro 19': las notas (1), (2) y (3) dicen que

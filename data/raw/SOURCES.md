@@ -71,6 +71,25 @@ Todas del Instituto Nacional de Estadística y Censo (INEC), Contraloría Genera
   - El per cápita se calcula con las proyecciones de población al 1 de julio de cada año, a partir de los Censos de 2010. No usa el Censo 2023, así que no coincide con la población de la fuente 3.
   - Panamá Oeste aparece como provincia propia en toda la serie.
 
+## 5. Límites geográficos (solo para el mapa de Tableau)
+
+- **Archivo:** `pan_admin_boundaries.shp.zip` (shapefile; trae los niveles 0 a 3, líneas y puntos)
+- **Título exacto:** Panama administrative level 0-3 boundaries (COD-AB), SHP (dataset "Panama - Subnational Administrative Boundaries")
+- **Publica:** OCHA Field Information Services Section (FISS), en HDX. Datos originales de GADM (www.gadm.org).
+- **URL:** https://data.humdata.org/dataset/19b220b3-2802-432b-b93d-b1a2f2ee347a/resource/f31f539a-45fb-47fc-b7a6-d899085713b8/download/pan_admin_boundaries.shp.zip
+- **Página del dataset:** https://data.humdata.org/dataset/cod-ab-pan
+- **Descargado:** 2026-11-13 (6.9 MB). SHA-256: `067ac1c2d2507e44aab273d3021a78bb718049a92b9fab75d9a2e7ed449918d1`
+- **Versión y fechas:** v01; válido desde 2021-10-20; revisado por OCHA el 30 de octubre de 2025.
+- **Licencia:** Creative Commons Atribución para Organizaciones Intergubernamentales (CC BY-IGO). Requiere atribución: se citará en el README.
+- **Por qué se agregó:** se probó en Tableau Public y no reconoce por nombre ninguna de las 13 provincias y comarcas de Panamá (sí reconoce el país). Spec §10.
+- **Notas:**
+  - Solo se usa el **nivel 1** (`pan_admin1`): 13 unidades (10 provincias y 3 comarcas), las mismas que usa el proyecto, con códigos `PA01` a `PA13`. Incluye Panamá Oeste. No trae Naso Tjër Di por separado.
+  - Los códigos son de OCHA, no del INEC. Se usan para unir los datos con los polígonos: `units.csv` trae `admin1_pcode`.
+  - Nombres distintos a los de los cuadros del INEC: `Kuna Yala`, `Emberá` y **`Ngöbe Buglé`** (con ö). Quedan como `aliases` en `geo_units.csv`.
+  - Emberá consta de dos polígonos no contiguos, uno rodeado por Darién (nota de la ficha).
+  - Son límites de GADM revisados por OCHA, no los límites oficiales del INEC ni del Instituto Geográfico Nacional Tommy Guardia.
+  - La capa de nivel 1 se copió sin modificar a `data/tableau/geography/` (`src/tableau.py`).
+
 ## Nota: comarca Naso Tjër Di
 
 Verificada el 2026-10-14. No aparece como unidad separada en ninguno de los cuadros descargados (cuadros 1, 2 y 4 del censo, ni el PIB). Tampoco en el Cuadro 11 de los Resultados Finales Básicos (población hasta corregimiento, censos 2000, 2010 y 2023), que se consultó solo para esta verificación y no se guardó en `data/raw/`. Ahí solo aparece **El Teribe**, un corregimiento del distrito de Changuinola (provincia de Bocas del Toro), con 1,808 habitantes en 2000 y 2,578 en 2010. En los cuadros usados, la población y los migrantes de esa zona quedan dentro de Bocas del Toro.

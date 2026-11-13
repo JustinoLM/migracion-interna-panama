@@ -1,6 +1,6 @@
 # Flujo de datos: de la fuente original a los CSV procesados
 
-Estado: **Fase 4** (extracción, limpieza, validaciones, SQL y notebook). Se actualiza en cada fase que cambie el flujo (spec §3.1).
+Estado: **Fase 5** (extracción, limpieza, validaciones, SQL, notebook y datos para Tableau). Se actualiza en cada fase que cambie el flujo (spec §3.1).
 
 ```
 data/raw/*.xlsx|xls  --src/extract.py-->  DataFrames crudos  --src/clean.py-->  data/processed/*.csv  --src/validate.py-->  pasa / se detiene
@@ -8,9 +8,10 @@ data/raw/*.xlsx|xls  --src/extract.py-->  DataFrames crudos  --src/clean.py-->  
                                            totales incluidos     totales aparte         + published_totals)    los totales publicados
                                                                                               |
                                                                   sql/*.sql (DuckDB) <--------+--> src/queries.py --> notebooks/analysis.ipynb
+                                                                                              +--> src/tableau.py --> data/tableau/*.csv --> Tableau Public
 ```
 
-Regenerar todo: `uv run python -m src.clean` (termina ejecutando las validaciones). Solo validar: `uv run python -m src.validate`. Tests: `uv run pytest`. Las consultas se pueden ejecutar con `run_sql("01_net_migration")` (`src/queries.py`). Los CSV de `data/processed/` nunca se editan a mano.
+Regenerar todo: `uv run python -m src.clean` (termina ejecutando las validaciones). Solo validar: `uv run python -m src.validate`. Regenerar los CSV para Tableau: `uv run python -m src.tableau`. Tests: `uv run pytest`. Las consultas se pueden ejecutar con `run_sql("01_net_migration")` (`src/queries.py`). Los CSV de `data/processed/` nunca se editan a mano.
 
 ## 1. Seguir una fila: Cuadro 2 (matriz origen → destino)
 
@@ -187,7 +188,45 @@ Tests: `tests/test_sql.py` compara cada consulta con un cálculo equivalente en 
 porcentajes = 100, 10 provincias). `tests/test_notebook.py` comprueba que no haya errores en las salidas guardadas,
 que haya un gráfico por pregunta y que las celdas de hallazgo estén vacías.
 
-## 8. Qué falta (fases siguientes)
+## 8. Datos para Tableau (Fase 5)
 
-- Fase 5: archivos para Tableau en `data/tableau/` (uniones ya hechas y verificación de geografía).
+`src/tableau.py` arma cuatro CSV en `data/tableau/` a partir de `data/processed/` y de las consultas de `sql/`
+(no recalcula nada: el saldo, la tasa y el perfil son los mismos del notebook). Encabezados en `snake_case`, en inglés.
+
+| Archivo | Una fila por… | Filas | Contenido |
+|---|---|---|---|
+| `units.csv` | unidad geográfica | 13 | Nombre oficial y corto, tipo, país, código de los límites (`admin1_pcode`), llegadas, salidas, saldo neto, población 2023, tasa por 1,000, llegadas desde el extranjero y, en provincias, PIB per cápita promedio 2018-23 y `includes_comarca`. |
+| `flows.csv` | par origen → destino | 156 | Matriz completa 13 × 12 entre provincias y comarcas, con ceros incluidos. |
+| `migrant_profile.csv` | categoría del perfil | 66 | La salida de `03_migrant_profile.sql`. |
+| `gdp_province_yearly.csv` | provincia y año | 70 | PIB corriente, encadenado y per cápita 2018-24, con `data_note` y `includes_comarca`. |
+
+| # | Decisión | Dónde | Razón |
+|---|---|---|---|
+| 37 | Las comarcas tienen vacío (no 0) el PIB per cápita y `includes_comarca` | `build_units` | El PIB no las separa (decisión 30). Un 0 sería un dato falso. |
+| 38 | `flows.csv` incluye los pares con 0 migrantes y excluye la diagonal | `build_flows` | Matriz completa: Tableau no tiene que adivinar si un par "falta" o vale cero. La diagonal no es un flujo (validación 5). |
+| 39 | Cada unidad lleva `unit_name` (oficial) y `unit_name_short` (sin "Comarca") y `country` | `_units` | Tableau reconoce nombres geográficos, no ids, y puede reconocer uno y no el otro. `country` evita confundir "Colón" o "Chiriquí" con otros lugares. |
+| 40 | Las cifras salen de las consultas de `sql/` | `tableau.py` | Una sola definición de "saldo" y "tasa" para el notebook y el dashboard. |
+| 41 | Encabezados en inglés `snake_case` | todos | Decisión de Justin: igual que el resto del proyecto. |
+| 42 | Los conteos de personas se escriben como enteros | `build_units`, `build_migrant_profile` | DuckDB los devuelve como decimales (`21339.0`) tras un `LEFT JOIN`. |
+
+**Geografía (spec §10).** Resultado de la prueba de Justin en Tableau Public: **no reconoce por nombre ninguna** de las
+13 unidades (sí reconoce el país). Se agregó la fuente 5 de `SOURCES.md`: los límites de nivel 1 de OCHA (shapefile,
+13 unidades, códigos `PA01`-`PA13`). Se unen los datos con los polígonos por el **código**, no por el nombre.
+`src/tableau.py` lee los códigos del zip de `data/raw/` y copia la capa de nivel 1 a `data/tableau/geography/`.
+
+| # | Decisión | Dónde | Razón |
+|---|---|---|---|
+| 43 | Unir datos y mapa por `admin1_pcode`, no por nombre | `read_admin1_codes` | El código es único, estable y definido por la fuente; el nombre depende de la ortografía y una unión por texto fallaría en silencio, dejando una unidad sin polígono. |
+| 44 | Si el archivo de límites no trae las 13 unidades distintas, o trae un nombre desconocido, el proceso se detiene | `read_admin1_codes` | Mejor un error que una unidad sin polígono en el dashboard. |
+| 45 | "Ngöbe Buglé" (con ö) se agrega como alias de la Comarca Ngäbe-Buglé | `clean.EXTRA_ALIASES` | Es la forma que usa OCHA, distinta de los cuadros del INEC. Criterio de Justin: variantes entre fuentes van como alias. |
+| 46 | La capa de nivel 1 se copia sin modificar a `data/tableau/geography/` | `write_admin1_layer` | Tableau abre el `.shp` directamente, no el zip con 4 niveles. El original sigue intacto en `data/raw/`. |
+
+Cómo usarlo en Tableau Public: conectar `data/tableau/geography/pan_admin1.shp` (archivo espacial), agregar `units.csv` y unir
+`adm1_pcode` = `admin1_pcode`.
+
+Tests: `tests/test_tableau.py` comprueba que las uniones no pierdan ni dupliquen filas (13 unidades, 156 pares, 70 filas
+de PIB), que el saldo sume 0, que los 13 códigos de límites sean únicos y coincidan con la capa copiada, que las entradas y salidas de `flows.csv` coincidan con `units.csv` y que las columnas sean `snake_case`.
+
+## 9. Qué falta (fases siguientes)
+
 - Fase 6: hallazgos, dashboard y README (Justin).
