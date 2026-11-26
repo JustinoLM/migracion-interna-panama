@@ -24,9 +24,10 @@ def test_each_question_has_a_chart():
     assert len(charts) >= 4  # al menos uno por pregunta (spec §9)
 
 
-def test_finding_cells_are_empty():
-    """Los hallazgos son de Justin (spec §3 y §9): la celda solo trae el encabezado."""
+def test_finding_cells_are_written():
+    """Los hallazgos son de Justin (spec §3 y §9). En la Fase 4 las celdas estaban vacías;
+    en la Fase 6 él las escribió: debe haber una por pregunta y cada una con al menos un punto."""
     findings = [c.source.strip() for c in load().cells
-                if c.cell_type == "markdown" and c.source.strip().startswith("### Hallazgo (Justin)")]
+                if c.cell_type == "markdown" and c.source.strip().startswith("### Hallazgos")]
     assert len(findings) == 4
-    assert all(text == "### Hallazgo (Justin)" for text in findings)
+    assert all("\n- " in text for text in findings)

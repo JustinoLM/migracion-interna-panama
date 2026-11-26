@@ -7,3 +7,7 @@ __pycache__/
 *.duckdb
 .pytest_cache/
 .claude/settings.local.json
+
+# Libros locales de Tableau (la story está publicada en Tableau Public; guardan rutas locales)
+*.twb
+*.twbr
