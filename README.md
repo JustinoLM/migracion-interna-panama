@@ -23,21 +23,27 @@ Los datos de la story salen de [`data/tableau/`](data/tableau/) (se regeneran co
 
 ## Hallazgos
 
+Lo más importante, en tres cifras:
+
+- **Panamá Oeste es la única de las 13 unidades que gana población** (+156,549). Las otras 12 pierden.
+- **Panamá → Panamá Oeste es el flujo más grande del país:** 152,101 personas, el 23 % de toda la migración interna (655,366). Es casi cuatro veces el segundo (Panamá Oeste → Panamá, 38,519).
+- **Las dos provincias con mayor PIB per cápita, Colón y Panamá, pierden población** (−4,529 y −43,353).
+
 ### 1. Saldo migratorio
 
-Guna Yala es la región que más población pierde por cada 1,000 habitantes (−262.5), mientras que Panamá Oeste lidera la ganancia neta, tanto en saldo (+156,549 personas) como en tasa (+239.5 por 1,000).
+Panamá Oeste es la única unidad que gana población (+156,549 personas, +239.5 por 1,000 habitantes); las otras 12 pierden. En números absolutos, la que más pierde es la provincia de Panamá (−43,353), seguida de la comarca Ngäbe-Buglé (−35,865) y Veraguas (−30,438). Por cada 1,000 habitantes, la que más pierde es Guna Yala (−262.5).
 
 ### 2. Destinos y flujos principales
 
-Panamá Oeste es el principal destino (220,206 migrantes, frente a 190,658 de Panamá), pero casi el 70 % viene de Panamá. En cambio, quienes llegan a Panamá proceden de orígenes mucho más diversos.
+Panamá Oeste es el principal destino (220,206 migrantes, frente a 190,658 de Panamá), pero casi el 70 % viene de Panamá. En cambio, quienes llegan a Panamá proceden de orígenes mucho más diversos. El flujo Panamá → Panamá Oeste (152,101) es el mayor del país, el 23 % de toda la migración interna y casi cuatro veces el segundo.
 
 ### 3. Perfil de los migrantes
 
-Entre los migrantes de 10 y más años, la mayoría parte de zonas urbanas (68 %), y quienes tienen empleo o estaban desempleados pero ya habían trabajado suman el 53 %. No hay gran disparidad de género al migrar (51 % mujeres, 49 % hombres).
+Entre los migrantes de 10 y más años, la mayoría parte de zonas urbanas (68 %). Por condición de actividad, el 49 % está ocupado, el 47 % es no económicamente activo y el 5 % está desocupado, lo que da una tasa de desempleo implícita de 8.5 % (desocupados sobre ocupados más desocupados). No hay gran disparidad de género al migrar (51 % mujeres, 49 % hombres).
 
 ### 4. Migración y PIB per cápita
 
-No se puede demostrar una relación directa entre el saldo migratorio y el PIB per cápita (R² = 0.04 con 10 provincias). Panamá Oeste es el outlier más importante por su distancia a la recta, y Colón destaca por tener el PIB per cápita más alto.
+No se puede demostrar una relación directa entre el saldo migratorio y el PIB per cápita (R² = 0.04 con 10 provincias). Panamá Oeste es el outlier más importante por su distancia a la recta, y Colón destaca por tener el PIB per cápita más alto. Las dos provincias con mayor PIB per cápita, Colón y Panamá, pierden población, mientras que Panamá Oeste, con un PIB per cápita bastante menor, es la única que gana.
 
 ## Limitaciones
 
