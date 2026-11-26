@@ -169,7 +169,7 @@ relativas a la raíz del repositorio. `src/queries.py::run_sql` las ejecuta desd
 | `04_gdp_vs_migration.sql` | 4 | Por provincia (10): PIB per cápita encadenado promedio 2018-23, `includes_comarca`, saldo neto y tasa. |
 
 `notebooks/analysis.ipynb` ejecuta las cuatro consultas y dibuja un gráfico por pregunta con seaborn.
-Las celdas "Hallazgo (Justin)" están vacías a propósito (spec §3 y §9). Se guardó ejecutado, con salidas.
+Las celdas "Hallazgos" las escribió Justin en la Fase 6 (spec §3 y §9); el código no las redacta. Se guardó ejecutado, con salidas.
 
 | # | Decisión | Dónde | Razón |
 |---|---|---|---|
