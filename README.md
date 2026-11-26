@@ -15,9 +15,9 @@ Preguntas que responde:
 
 ## Dashboard
 
-**[Ver la story interactiva en Tableau Public](https://public.tableau.com/app/profile/justin.williams7800/viz/MigracininternayconcentracineconmicaenPanam/Story1)**: cuatro dashboards, uno por pregunta (saldo migratorio, destinos y flujos, perfil de los migrantes, PIB per cápita).
+**[Ver la story interactiva en Tableau Public](https://public.tableau.com/app/profile/jugawike/viz/MigracininternayconcentracineconmicaenPanam/Story1)**: cuatro dashboards, uno por pregunta (saldo migratorio, destinos y flujos, perfil de los migrantes, PIB per cápita).
 
-[![Punto 1 de la story: saldo migratorio por provincia y comarca](docs/images/dashboard.png)](https://public.tableau.com/app/profile/justin.williams7800/viz/MigracininternayconcentracineconmicaenPanam/Story1)
+[![Punto 1 de la story: saldo migratorio por provincia y comarca](docs/images/dashboard.png)](https://public.tableau.com/app/profile/jugawike/viz/MigracininternayconcentracineconmicaenPanam/Story1)
 
 Los datos de la story salen de [`data/tableau/`](data/tableau/) (se regeneran con `uv run python -m src.tableau`). Los límites del mapa son de OCHA / GADM (CC BY-IGO).
 
