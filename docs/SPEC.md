@@ -147,7 +147,7 @@ Una consulta por pregunta, que lee directamente de `data/processed/`:
 - [x] El dashboard está publicado en Tableau Public y enlazado desde el README con una captura.
 - [x] El README incluye una sección de limitaciones: análisis descriptivo, n pequeño, cifras preliminares y diferencias entre el PIB per cápita y el ingreso real de los hogares.
 - [x] El código cumple la sección 3.1 y `docs/PIPELINE.md` está al día.
-- [ ] El repositorio original tiene una nota en su README que enlaza a este proyecto. No se archiva porque el repositorio es del grupo.
+- [x] El repositorio original tiene una nota en su README que enlaza a este proyecto. No se archiva porque el repositorio es del grupo.
 
 ## 12. Fases
 
